@@ -285,5 +285,16 @@ def seed_responses() -> None:
         print(f"Inserted {inserted} new survey responses. Total recorded responses in DB: {total}")
 
 
+def seed_responses_if_empty() -> None:
+    """Seed the 29 student survey responses only if the database currently has 0 responses."""
+    app = create_app()
+    with app.app_context():
+        existing_count = SurveyResponse.query.count()
+        if existing_count > 0:
+            print(f"Skipping response seed; database already has {existing_count} responses.")
+            return
+    seed_responses()
+
+
 if __name__ == "__main__":
     seed_responses()

@@ -58,13 +58,14 @@ class Config:
     JWT_HEADER_NAME = "Authorization"
     JWT_HEADER_TYPE = "Bearer"
 
-    # CORS origins (comma-separated in FRONTEND_URL)
+    # CORS origins (comma-separated in FRONTEND_URL) + project Vercel deployment domains
     FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5500")
     CORS_ORIGINS = [
         origin.strip().rstrip("/")
         for origin in FRONTEND_URL.split(",")
         if origin.strip()
     ]
+    CORS_ORIGINS.append(r"^https://brand-awareness-project.*\.vercel\.app$")
     if not IS_PRODUCTION:
         for local_origin in [
             "http://localhost:5500",

@@ -58,6 +58,25 @@ def public_insights():
     )
 
 
+@analytics_bp.get("/dashboard")
+@admin_required
+def dashboard_bundle():
+    """Return all dashboard KPIs and chart datasets in one request."""
+    filters = _extract_filters()
+    return success_response(
+        data={
+            "overview": get_overview_analytics(filters),
+            "brand_awareness": get_brand_awareness_analytics(filters),
+            "brand_recognition": get_brand_recognition_analytics(filters),
+            "brand_preference": get_brand_preference_analytics(filters),
+            "social_media": get_social_media_analytics(filters),
+            "purchase_behaviour": get_purchase_behaviour_analytics(filters),
+            "college_participation": get_college_participation_analytics(filters),
+        },
+        message="Dashboard analytics bundle retrieved.",
+    )
+
+
 @analytics_bp.get("/overview")
 @admin_required
 def overview():

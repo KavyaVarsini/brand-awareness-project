@@ -54,10 +54,20 @@
       }
     }
 
-    const response = await fetch(url, {
-      ...options,
-      headers,
-    });
+    const method = (options.method || "GET").toUpperCase();
+    let response;
+    try {
+      response = await fetch(url, {
+        ...options,
+        headers,
+      });
+    } catch (networkErr) {
+      if (method === "GET" && !options._retried) {
+        await new Promise((r) => setTimeout(r, 1500));
+        return apiFetch(endpoint, { ...options, _retried: true });
+      }
+      throw networkErr;
+    }
 
     if (response.status === 401 && options.auth && !options.skipAuthRedirect) {
       clearAuthToken();

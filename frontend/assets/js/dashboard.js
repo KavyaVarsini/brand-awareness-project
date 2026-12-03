@@ -45,17 +45,16 @@
 
     try {
       const qs = ApiClient.buildQuery(getFiltersFromDom());
-      const [ovRes, awRes, recRes, prefRes, socRes, purRes, colRes] = await Promise.all([
-        ApiClient.apiFetch(`/api/analytics/overview${qs}`, { auth: true }),
-        ApiClient.apiFetch(`/api/analytics/brand-awareness${qs}`, { auth: true }),
-        ApiClient.apiFetch(`/api/analytics/brand-recognition${qs}`, { auth: true }),
-        ApiClient.apiFetch(`/api/analytics/brand-preference${qs}`, { auth: true }),
-        ApiClient.apiFetch(`/api/analytics/social-media${qs}`, { auth: true }),
-        ApiClient.apiFetch(`/api/analytics/purchase-behaviour${qs}`, { auth: true }),
-        ApiClient.apiFetch(`/api/analytics/college-participation${qs}`, { auth: true }),
-      ]);
+      const dashRes = await ApiClient.apiFetch(`/api/analytics/dashboard${qs}`, { auth: true });
+      const bundle = dashRes.data || {};
+      const ov = bundle.overview;
+      const awData = bundle.brand_awareness;
+      const recData = bundle.brand_recognition;
+      const prefData = bundle.brand_preference;
+      const socData = bundle.social_media;
+      const purData = bundle.purchase_behaviour;
+      const colData = bundle.college_participation;
 
-      const ov = ovRes.data;
       populateFilterSelects(ov.filter_options || {});
 
       const k = ov.kpis;
@@ -82,7 +81,7 @@
       }
 
       // 1. Brand Awareness by Product Category – Bar Chart
-      const catAw = awRes.data.category_awareness || [];
+      const catAw = awData.category_awareness || [];
       ChartHelper.renderBarChart(
         "chart-awareness-category",
         catAw.map((c) => c.category_name),
@@ -93,7 +92,7 @@
       );
 
       // 2. Most Recognized Brands – Horizontal Bar Chart
-      const topRec = (recRes.data.top_recognized_brands || []).slice(0, 10);
+      const topRec = (recData.top_recognized_brands || []).slice(0, 10);
       ChartHelper.renderBarChart(
         "chart-most-recognized",
         topRec.map((b) => `${b.brand_name} (${b.category_name.split(" ")[0]})`),
@@ -104,7 +103,7 @@
       );
 
       // 3. Gender Distribution – Doughnut Chart
-      const genderDist = colRes.data.gender_distribution || [];
+      const genderDist = colData.gender_distribution || [];
       ChartHelper.renderDoughnutChart(
         "chart-gender",
         genderDist.map((g) => g.label),
@@ -113,7 +112,7 @@
       );
 
       // 4. Age Distribution – Bar Chart
-      const ageDist = colRes.data.age_distribution || [];
+      const ageDist = colData.age_distribution || [];
       ChartHelper.renderBarChart(
         "chart-age",
         ageDist.map((a) => `${a.label} yrs`),
@@ -122,7 +121,7 @@
       );
 
       // 5. Social Media Influence – Doughnut Chart
-      const socPlat = socRes.data.most_influential_platform || [];
+      const socPlat = socData.most_influential_platform || [];
       ChartHelper.renderDoughnutChart(
         "chart-social-influence",
         socPlat.map((p) => p.label),
@@ -131,7 +130,7 @@
       );
 
       // 6. Brand Preference – Bar Chart
-      const topPref = (prefRes.data.top_preferred_brands || []).slice(0, 10);
+      const topPref = (prefData.top_preferred_brands || []).slice(0, 10);
       ChartHelper.renderBarChart(
         "chart-brand-preference",
         topPref.map((b) => `${b.brand_name}`),
@@ -142,7 +141,7 @@
       );
 
       // 7. Purchase Frequency – Pie Chart
-      const purFreq = purRes.data.purchase_frequency || [];
+      const purFreq = purData.purchase_frequency || [];
       ChartHelper.renderDoughnutChart(
         "chart-purchase-frequency",
         purFreq.map((x) => x.label),
@@ -151,7 +150,7 @@
       );
 
       // 8. Factors Influencing Purchase Decisions – Horizontal Bar Chart
-      const factors = purRes.data.primary_purchase_factors || [];
+      const factors = purData.primary_purchase_factors || [];
       ChartHelper.renderBarChart(
         "chart-purchase-factors",
         factors.map((f) => f.label),
@@ -161,7 +160,7 @@
       );
 
       // 9. College-wise Participation – Bar Chart
-      const colleges = colRes.data.college_participation || [];
+      const colleges = colData.college_participation || [];
       ChartHelper.renderBarChart(
         "chart-college-participation",
         colleges.map((c) => c.label),
@@ -170,7 +169,7 @@
       );
 
       // 10. Brand Recognition vs Brand Preference – Comparative Bar Chart
-      const compBrands = (recRes.data.top_recognized_brands || []).slice(0, 8);
+      const compBrands = (recData.top_recognized_brands || []).slice(0, 8);
       ChartHelper.renderGroupedBarChart(
         "chart-recognition-vs-preference",
         compBrands.map((b) => b.brand_name),

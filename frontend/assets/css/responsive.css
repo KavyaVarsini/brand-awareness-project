@@ -41,6 +41,30 @@
   }
 
   .chart-card-body {
-    min-height: 250px;
+    min-height: 240px;
+  }
+
+  .admin-topbar {
+    padding: 0.65rem 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .admin-topbar h1.h5 {
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+
+  .admin-topbar .ai-sub-badge {
+    display: none;
+  }
+
+  .admin-topbar .btn {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .admin-content {
+    padding: 0.9rem;
   }
 }

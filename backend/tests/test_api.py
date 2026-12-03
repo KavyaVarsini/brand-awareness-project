@@ -154,6 +154,10 @@ class BrandAwarenessAPITestCase(unittest.TestCase):
 
         ov = self.client.get("/api/analytics/overview", headers=headers).get_json()["data"]
         self.assertEqual(ov["kpis"]["total_responses"], 2)
+
+        dash = self.client.get("/api/analytics/dashboard", headers=headers).get_json()["data"]
+        self.assertEqual(dash["overview"]["kpis"]["total_responses"], 2)
+        self.assertIn("college_participation", dash)
         self.assertEqual(ov["kpis"]["participating_colleges"], 2)
         self.assertEqual(ov["kpis"]["average_brand_awareness"], 100.0)
         self.assertEqual(ov["kpis"]["leading_social_media_platform"]["platform"], "Instagram")
