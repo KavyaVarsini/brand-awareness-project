@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Insights | BrandPulse AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/dashboard.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-ai">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-wrap" href="index.html">
+        <img src="assets/images/logo/brandpulse-ai-logo.svg" alt="BrandPulse AI Logo" class="brand-logo-img">
+        <div>
+          <div class="brand-title">BrandPulse AI</div>
+          <div class="brand-subtitle">Gen Z Research Analytics</div>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        <a href="login.html" class="btn btn-outline-ai btn-sm d-none d-sm-inline-flex align-items-center"><i class="fa-solid fa-shield-halved me-1"></i>Admin Login</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+      </div>
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Research</a></li>
+          <li class="nav-item"><a class="nav-link" href="categories.html">Product Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="survey.html">Participate in Survey</a></li>
+          <li class="nav-item"><a class="nav-link" href="methodology.html">Methodology</a></li>
+          <li class="nav-item"><a class="nav-link active" href="insights.html">Research Insights</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-banner">
+    <div class="container">
+      <span class="ai-badge mb-3" style="background: rgba(255,255,255,0.14); color: #FFFFFF; border-color: rgba(255,255,255,0.28);">✦ AI-ASSISTED BRAND INSIGHTS</span>
+      <h1 class="mb-2">Live Anonymized Research Insights</h1>
+      <p class="lead mb-0">Aggregated descriptive statistics computed strictly from validated PostgreSQL survey responses.</p>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container">
+      <div id="insights-loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="small text-muted-custom mt-2">Loading live research metrics...</p>
+      </div>
+
+      <div id="insights-error" class="alert alert-danger d-none"></div>
+
+      <div id="insights-content" class="d-none">
+        <!-- KPI Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label mb-1">Total Survey Responses</div>
+              <div class="kpi-value" id="ins-total">0</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label mb-1">Participating Colleges</div>
+              <div class="kpi-value" id="ins-colleges">0</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label mb-1">Avg. Brand Familiarity</div>
+              <div class="kpi-value" id="ins-awareness">0%</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label mb-1">Leading Discovery Platform</div>
+              <div class="kpi-value fs-4" id="ins-platform">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="insights-empty-banner" class="alert alert-info d-none mb-4"></div>
+
+        <!-- Charts -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-6">
+            <div class="chart-card">
+              <h5 class="mb-1">Average Brand Recognition by Category (%)</h5>
+              <p class="small text-muted-custom mb-3">Mean recognition percentage across active brands per category</p>
+              <div class="chart-card-body"><canvas id="pub-cat-chart"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="chart-card">
+              <h5 class="mb-1">Brand Discovery Channels</h5>
+              <p class="small text-muted-custom mb-3">Where Gen Z students discover new brands</p>
+              <div class="chart-card-body"><canvas id="pub-discovery-chart"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="chart-card">
+              <h5 class="mb-1">General Brand Familiarity Distribution</h5>
+              <p class="small text-muted-custom mb-3">Self-reported familiarity with market brands</p>
+              <div class="chart-card-body"><canvas id="pub-familiarity-chart"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="chart-card">
+              <h5 class="mb-1">Primary Purchase Decision Factors</h5>
+              <p class="small text-muted-custom mb-3">Key attributes driving brand selection</p>
+              <div class="chart-card-body"><canvas id="pub-factors-chart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automated Findings -->
+        <div class="ai-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <span class="ai-sub-badge mb-1">AUTOMATED RESEARCH ANALYTICS</span>
+              <h4 class="mb-0">Rule-Based Statistical Observations</h4>
+            </div>
+            <a href="survey.html" class="btn btn-primary-ai btn-sm">Contribute Response</a>
+          </div>
+          <div id="pub-findings-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-ai">
+    <div class="container text-center small" style="color:#94A3B8;">
+      © 2026 BrandPulse AI — Anonymized Public Research Summary. Individual records remain confidential.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const loading = document.getElementById("insights-loading");
+      const errEl = document.getElementById("insights-error");
+      const content = document.getElementById("insights-content");
+
+      try {
+        const res = await ApiClient.apiFetch("/api/analytics/public-insights");
+        const d = res.data;
+        loading.classList.add("d-none");
+        content.classList.remove("d-none");
+
+        document.getElementById("ins-total").textContent = d.kpis.total_responses;
+        document.getElementById("ins-colleges").textContent = d.kpis.participating_colleges;
+        document.getElementById("ins-awareness").textContent = `${d.kpis.average_brand_awareness}%`;
+        document.getElementById("ins-platform").textContent = d.kpis.leading_social_media_platform
+          ? d.kpis.leading_social_media_platform.platform
+          : "No data yet";
+
+        if (d.kpis.total_responses === 0) {
+          const banner = document.getElementById("insights-empty-banner");
+          banner.classList.remove("d-none");
+          banner.innerHTML = `<i class="fa-solid fa-circle-info me-2"></i>No survey responses have been recorded yet. <a href="survey.html" class="fw-bold">Be the first student to participate!</a>`;
+        }
+
+        ChartHelper.renderBarChart(
+          "pub-cat-chart",
+          d.category_awareness.map((c) => c.category_name),
+          d.category_awareness.map((c) => c.average_recognition_percentage),
+          "Avg Recognition %",
+          false,
+          "%"
+        );
+
+        ChartHelper.renderDoughnutChart(
+          "pub-discovery-chart",
+          d.discovery_channels.map((x) => x.label),
+          d.discovery_channels.map((x) => x.count)
+        );
+
+        ChartHelper.renderBarChart(
+          "pub-familiarity-chart",
+          d.familiarity_distribution.map((x) => x.label),
+          d.familiarity_distribution.map((x) => x.count),
+          "Respondents"
+        );
+
+        ChartHelper.renderBarChart(
+          "pub-factors-chart",
+          d.primary_purchase_factors.map((x) => x.label),
+          d.primary_purchase_factors.map((x) => x.count),
+          "Respondents",
+          true
+        );
+
+        const findingsList = document.getElementById("pub-findings-list");
+        const f = d.findings;
+        if (f.insufficient_data) {
+          findingsList.innerHTML = `
+            <div class="alert alert-warning mb-0">
+              <i class="fa-solid fa-triangle-exclamation me-2"></i>
+              <strong>${UIUtils.escapeHtml(f.message)}</strong>
+              (Recorded responses: ${f.sample_size} / Minimum required: ${f.minimum_required})
+            </div>`;
+        } else {
+          const items = f.findings.key_findings || [];
+          findingsList.innerHTML = items.map((item) => `
+            <div class="finding-card">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div class="fw-bold text-primary">${UIUtils.escapeHtml(item.title || "Research Observation")}</div>
+                <span class="badge text-bg-light border">n = ${item.supporting_responses} / ${item.denominator}</span>
+              </div>
+              <p class="mb-0 mt-1 small">${UIUtils.escapeHtml(item.statement)}</p>
+            </div>
+          `).join("") + `<p class="small text-muted-custom mt-2 mb-0">${UIUtils.escapeHtml(f.disclaimer || "")}</p>`;
+        }
+      } catch (err) {
+        loading.classList.add("d-none");
+        errEl.classList.remove("d-none");
+        errEl.textContent = `Unable to load insights from backend: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

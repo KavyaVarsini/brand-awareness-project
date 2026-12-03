@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Responsive Rules for Public & Admin Layouts
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+  .floating-stat-card {
+    position: static;
+    margin-top: 0.85rem;
+    animation: none;
+  }
+
+  .hero-section {
+    padding: 3rem 0;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 1050;
+    transition: left 0.25s ease;
+  }
+
+  .admin-sidebar.open {
+    left: 0;
+  }
+
+  .admin-sidebar-backdrop.show {
+    display: block;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section-pad {
+    padding: 2.75rem 0;
+  }
+
+  .survey-step-labels {
+    display: none;
+  }
+
+  .chart-card-body {
+    min-height: 250px;
+  }
+}

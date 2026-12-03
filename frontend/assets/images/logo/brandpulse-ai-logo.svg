@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="aiBlueGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+  <!-- Neural connection lines -->
+  <path d="M18 22L32 14L46 22M18 22L32 34L46 22M18 42L32 34L46 42" stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+  <!-- Data visualization bars -->
+  <rect x="20" y="38" width="5" height="11" rx="2.5" fill="#1D4ED8"/>
+  <rect x="29.5" y="31" width="5" height="18" rx="2.5" fill="#2563EB"/>
+  <rect x="39" y="25" width="5" height="24" rx="2.5" fill="#38BDF8"/>
+  <!-- Network intelligence nodes -->
+  <circle cx="32" cy="14" r="4" fill="url(#aiBlueGrad)" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="18" cy="22" r="3.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="46" cy="22" r="3.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="32" cy="34" r="3" fill="#102A43" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>

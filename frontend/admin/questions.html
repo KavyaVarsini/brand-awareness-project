@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionnaire Management | BrandPulse AI Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="../assets/css/dashboard.css" rel="stylesheet">
+  <link href="../assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-wrapper">
+    <div id="admin-sidebar-backdrop" class="admin-sidebar-backdrop"></div>
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+          <img src="../assets/images/logo/brandpulse-ai-logo.svg" alt="Logo" width="36" height="36">
+          <div><div class="fw-bold" style="font-size:1rem;">BrandPulse AI</div><div style="font-size:0.7rem; color:#38BDF8;">RESEARCH ADMIN</div></div>
+        </a>
+      </div>
+      <ul class="admin-nav-list">
+        <li><a class="admin-nav-link" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i>Dashboard Overview</a></li>
+        <li><a class="admin-nav-link" href="responses.html"><i class="fa-solid fa-table-list"></i>Survey Responses</a></li>
+        <li><a class="admin-nav-link" href="brand-analytics.html"><i class="fa-solid fa-chart-bar"></i>Brand Analytics</a></li>
+        <li><a class="admin-nav-link" href="brand-comparison.html"><i class="fa-solid fa-code-compare"></i>Brand Comparison</a></li>
+        <li><a class="admin-nav-link" href="categories.html"><i class="fa-solid fa-layer-group"></i>Product Categories</a></li>
+        <li><a class="admin-nav-link active" href="questions.html"><i class="fa-solid fa-clipboard-question"></i>Questionnaire</a></li>
+        <li><a class="admin-nav-link" href="findings.html"><i class="fa-solid fa-lightbulb"></i>Research Findings</a></li>
+        <li><a class="admin-nav-link" href="reports.html"><i class="fa-solid fa-file-export"></i>Reports &amp; Export</a></li>
+        <li><a class="admin-nav-link" href="settings.html"><i class="fa-solid fa-sliders"></i>Settings</a></li>
+      </ul>
+      <div class="p-3 border-top border-secondary-subtle">
+        <a href="../index.html" class="admin-nav-link"><i class="fa-solid fa-globe"></i>Public Website</a>
+        <a href="#" data-admin-logout class="admin-nav-link text-info"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-outline-ai btn-sm d-lg-none" id="sidebar-toggle-btn"><i class="fa-solid fa-bars"></i></button>
+          <h1 class="h5 mb-0">Questionnaire Management</h1>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-primary-ai btn-sm" id="btn-add-question"><i class="fa-solid fa-plus me-1"></i>Add Question</button>
+          <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="ai-card p-3 mb-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+              <select class="form-select form-select-sm" id="q-filter-section">
+                <option value="">All Survey Sections</option>
+                <option value="Section B – Brand Awareness">Section B – Brand Awareness</option>
+                <option value="Section C – Brand Recognition">Section C – Brand Recognition</option>
+                <option value="Section D – Brand Preference">Section D – Brand Preference</option>
+                <option value="Section E – Social Media and Advertising Influence">Section E – Social Media &amp; Ads</option>
+                <option value="Section F – Purchasing Behaviour">Section F – Purchasing Behaviour</option>
+                <option value="Section G – Feedback">Section G – Feedback</option>
+              </select>
+            </div>
+            <div class="col-md-8 small text-muted-custom">
+              Editing questions with existing responses offers creating a new survey version to preserve historical response interpretation.
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-card p-3">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle table-ai mb-0">
+              <thead>
+                <tr>
+                  <th>Ver</th>
+                  <th>Section</th>
+                  <th>Question Text</th>
+                  <th>Type</th>
+                  <th>Required</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="questions-tbody">
+                <tr><td colspan="7" class="text-center py-4">Loading questions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Question Modal -->
+  <div class="modal fade" id="questionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="question-form">
+          <div class="modal-header">
+            <h5 class="modal-title" id="q-modal-title">Add Survey Question</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="q-id">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="q-section">Section</label>
+                <select class="form-select" id="q-section" required>
+                  <option value="Section B – Brand Awareness">Section B – Brand Awareness</option>
+                  <option value="Section C – Brand Recognition">Section C – Brand Recognition</option>
+                  <option value="Section D – Brand Preference">Section D – Brand Preference</option>
+                  <option value="Section E – Social Media and Advertising Influence">Section E – Social Media and Advertising Influence</option>
+                  <option value="Section F – Purchasing Behaviour">Section F – Purchasing Behaviour</option>
+                  <option value="Section G – Feedback">Section G – Feedback</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold" for="q-type">Question Type</label>
+                <select class="form-select" id="q-type" required>
+                  <option value="radio">Radio Buttons</option>
+                  <option value="checkbox">Checkboxes</option>
+                  <option value="dropdown">Dropdown</option>
+                  <option value="text">Short Text</option>
+                  <option value="textarea">Long Textarea</option>
+                  <option value="category_brand_select">Category Brand Select</option>
+                  <option value="category_brand_multiselect">Category Brand Matrix</option>
+                  <option value="category_brand_select_map">Category Preference Map</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold" for="q-order">Order</label>
+                <input type="number" class="form-control" id="q-order" value="1" min="1">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" for="q-text">Question Text</label>
+                <textarea class="form-control" id="q-text" rows="2" required></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" for="q-options">Answer Options <span class="small text-muted-custom fw-normal">(One per line, for radio/checkbox/dropdown)</span></label>
+                <textarea class="form-control" id="q-options" rows="4" placeholder="Option 1&#10;Option 2"></textarea>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold" for="q-version">Survey Version</label>
+                <input type="number" class="form-control" id="q-version" value="1" min="1">
+              </div>
+              <div class="col-md-8 d-flex align-items-end gap-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q-required" checked>
+                  <label class="form-check-label" for="q-required">Required</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q-active" checked>
+                  <label class="form-check-label" for="q-active">Active</label>
+                </div>
+                <div class="form-check d-none" id="q-preserve-wrap">
+                  <input class="form-check-input" type="checkbox" id="q-preserve-version">
+                  <label class="form-check-label" for="q-preserve-version">Save as new version if answered</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-ai" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary-ai">Save Question</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/admin.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const session = await AuthHelper.requireAdminSession();
+      if (!session) return;
+
+      const modal = new bootstrap.Modal(document.getElementById("questionModal"));
+      let allQuestions = [];
+
+      async function loadQuestions() {
+        const sec = document.getElementById("q-filter-section").value;
+        const qs = ApiClient.buildQuery({ section: sec });
+        const res = await ApiClient.apiFetch(`/api/admin/questions${qs}`, { auth: true });
+        allQuestions = res.data || [];
+        const tbody = document.getElementById("questions-tbody");
+        if (!allQuestions.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4">No questions found.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = allQuestions.map((q) => `
+          <tr>
+            <td><span class="badge text-bg-light border">v${q.survey_version}</span></td>
+            <td class="small fw-semibold">${UIUtils.escapeHtml(q.section)}</td>
+            <td class="small">${UIUtils.escapeHtml(q.question_text)}</td>
+            <td><code>${UIUtils.escapeHtml(q.question_type)}</code></td>
+            <td>${q.is_required ? '<span class="badge text-bg-primary">Yes</span>' : '<span class="badge text-bg-light border">No</span>'}</td>
+            <td>${q.is_active ? '<span class="badge text-bg-success">Active</span>' : '<span class="badge text-bg-secondary">Inactive</span>'}</td>
+            <td class="text-end text-nowrap">
+              <button class="btn btn-outline-ai btn-sm me-1" data-edit-q="${q.id}"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-outline-danger btn-sm" data-toggle-q="${q.id}" data-active="${q.is_active}">${q.is_active ? "Disable" : "Enable"}</button>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll("[data-edit-q]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const q = allQuestions.find((x) => String(x.id) === btn.getAttribute("data-edit-q"));
+            if (!q) return;
+            document.getElementById("q-modal-title").textContent = "Edit Survey Question";
+            document.getElementById("q-id").value = q.id;
+            document.getElementById("q-section").value = q.section;
+            document.getElementById("q-type").value = q.question_type;
+            document.getElementById("q-order").value = q.display_order;
+            document.getElementById("q-text").value = q.question_text;
+            document.getElementById("q-options").value = (q.options || []).join("\n");
+            document.getElementById("q-version").value = q.survey_version;
+            document.getElementById("q-required").checked = q.is_required;
+            document.getElementById("q-active").checked = q.is_active;
+            document.getElementById("q-preserve-wrap").classList.remove("d-none");
+            modal.show();
+          });
+        });
+
+        tbody.querySelectorAll("[data-toggle-q]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-toggle-q");
+            const active = btn.getAttribute("data-active") === "true";
+            await ApiClient.apiFetch(`/api/admin/questions/${id}`, {
+              method: "PUT",
+              auth: true,
+              body: JSON.stringify({ is_active: !active }),
+            });
+            UIUtils.showToast("Question status updated.", "success");
+            loadQuestions();
+          });
+        });
+      }
+
+      document.getElementById("btn-add-question").addEventListener("click", () => {
+        document.getElementById("q-modal-title").textContent = "Add Survey Question";
+        document.getElementById("question-form").reset();
+        document.getElementById("q-id").value = "";
+        document.getElementById("q-required").checked = true;
+        document.getElementById("q-active").checked = true;
+        document.getElementById("q-preserve-wrap").classList.add("d-none");
+        modal.show();
+      });
+
+      document.getElementById("q-filter-section").addEventListener("change", loadQuestions);
+
+      document.getElementById("question-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = document.getElementById("q-id").value;
+        const options = document.getElementById("q-options").value
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const payload = {
+          section: document.getElementById("q-section").value,
+          question_type: document.getElementById("q-type").value,
+          display_order: Number(document.getElementById("q-order").value || 1),
+          question_text: document.getElementById("q-text").value.trim(),
+          options,
+          survey_version: Number(document.getElementById("q-version").value || 1),
+          is_required: document.getElementById("q-required").checked,
+          is_active: document.getElementById("q-active").checked,
+          create_new_version: document.getElementById("q-preserve-version").checked,
+        };
+        try {
+          await ApiClient.apiFetch(id ? `/api/admin/questions/${id}` : "/api/admin/questions", {
+            method: id ? "PUT" : "POST",
+            auth: true,
+            body: JSON.stringify(payload),
+          });
+          modal.hide();
+          UIUtils.showToast("Question saved successfully.", "success");
+          loadQuestions();
+        } catch (err) {
+          UIUtils.showToast(err.message, "error");
+        }
+      });
+
+      await loadQuestions();
+    });
+  </script>
+</body>
+</html>

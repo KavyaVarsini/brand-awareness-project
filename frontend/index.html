@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrandPulse AI | Brand Awareness Research Platform — Gen Z Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-ai">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-wrap" href="index.html">
+        <img src="assets/images/logo/brandpulse-ai-logo.svg" alt="BrandPulse AI Logo" class="brand-logo-img">
+        <div>
+          <div class="brand-title">BrandPulse AI</div>
+          <div class="brand-subtitle">Gen Z Research Analytics</div>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle Light/Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="login.html" class="btn btn-outline-ai btn-sm d-none d-sm-inline-flex align-items-center">
+          <i class="fa-solid fa-shield-halved me-1"></i>Admin Login
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Research</a></li>
+          <li class="nav-item"><a class="nav-link" href="categories.html">Product Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="survey.html">Participate in Survey</a></li>
+          <li class="nav-item"><a class="nav-link" href="methodology.html">Methodology</a></li>
+          <li class="nav-item"><a class="nav-link" href="insights.html">Research Insights</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item d-sm-none"><a class="nav-link" href="login.html">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <canvas id="neural-bg-canvas"></canvas>
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="ai-badge mb-3">✦ AI-POWERED RESEARCH ANALYTICS</div>
+          <h1 class="hero-title mb-3">
+            Decoding <span class="highlight">Brand Awareness</span> in the Gen Z Generation
+          </h1>
+          <p class="lead mb-4 text-muted-custom">
+            An intelligent research platform exploring how Generation Z discovers, recognizes, remembers, and chooses brands across different product categories.
+          </p>
+          <p class="small text-muted-custom mb-4">
+            <strong>Academic Study:</strong> "A Study on Brand Awareness of Selected Products Among College Students, with Special Reference to Generation Z."
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="survey.html" class="btn btn-primary-ai btn-lg">
+              <i class="fa-solid fa-clipboard-check me-2"></i>Participate in Survey
+            </a>
+            <a href="about.html" class="btn btn-outline-ai btn-lg">
+              <i class="fa-solid fa-compass me-2"></i>Explore Research
+            </a>
+          </div>
+          <div class="mt-4 d-flex flex-wrap align-items-center gap-4 small text-muted-custom">
+            <span><i class="fa-solid fa-circle-check text-primary me-1"></i>6 Product Categories</span>
+            <span><i class="fa-solid fa-circle-check text-primary me-1"></i>35+ Leading Brands</span>
+            <span><i class="fa-solid fa-circle-check text-primary me-1"></i>5–7 Min Questionnaire</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-visual-wrapper">
+            <div class="floating-stat-card top-left">
+              <div class="icon-box-blue" style="width:40px;height:40px;">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <div class="ai-sub-badge mb-1">AI-ASSISTED BRAND INSIGHTS</div>
+                <div class="small fw-semibold">Automated Statistical Analytics</div>
+              </div>
+            </div>
+            <div class="hero-illustration-card">
+              <img src="assets/images/illustrations/hero-ai-analytics.svg" alt="AI Brand Analytics Visualization" class="img-fluid rounded-3 w-100">
+            </div>
+            <div class="floating-stat-card bottom-right">
+              <div class="icon-box-blue" style="width:40px;height:40px;">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div>
+                <div class="fw-bold text-primary" id="hero-live-responses">Live Data Collection</div>
+                <div class="small text-muted-custom">Recall • Recognition • Preference</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Introduction -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="ai-sub-badge mb-2">RESEARCH CONTEXT</span>
+        <h2 class="mb-2">Understanding Brand Awareness &amp; Generation Z</h2>
+        <p class="text-muted-custom">Why studying how college students recall, recognize, and prefer brands matters in today's digital-first economy.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card">
+            <div class="icon-box-blue mb-3"><i class="fa-solid fa-lightbulb"></i></div>
+            <h5 class="mb-2">What Brand Awareness Means</h5>
+            <p class="small mb-0">Brand awareness represents the degree to which consumers can accurately recall and recognize a brand under different purchasing conditions—from top-of-mind recall to visual logo recognition.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card">
+            <div class="icon-box-blue mb-3"><i class="fa-solid fa-award"></i></div>
+            <h5 class="mb-2">Why Brand Awareness Matters</h5>
+            <p class="small mb-0">Strong awareness lowers perceived risk, anchors brand consideration sets, drives repeat purchase behaviour, and builds sustainable competitive equity in crowded markets.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card">
+            <div class="icon-box-blue mb-3"><i class="fa-solid fa-users"></i></div>
+            <h5 class="mb-2">Importance of Generation Z</h5>
+            <p class="small mb-0">College students belonging to Generation Z are digital natives whose brand perceptions are shaped rapidly by short-form video, creator ecosystems, and peer communities.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card">
+            <div class="icon-box-blue mb-3"><i class="fa-solid fa-scale-balanced"></i></div>
+            <h5 class="mb-2">Recognition vs. Preference</h5>
+            <p class="small mb-0">Recognizing a brand does not automatically translate into preferring or buying it. Analyzing the gap between recognition and preference reveals true consumer loyalty drivers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Objectives -->
+  <section class="section-pad" style="background: var(--surface-subtle); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <span class="ai-sub-badge mb-2">ACADEMIC SCOPE</span>
+          <h2 class="mb-3">Core Research Objectives</h2>
+          <p class="text-muted-custom mb-4">
+            This undergraduate study evaluates five structured research objectives using primary survey data collected from college students.
+          </p>
+          <a href="methodology.html" class="btn btn-outline-ai">
+            <i class="fa-solid fa-microscope me-2"></i>View Research Methodology
+          </a>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-column gap-3">
+            <div class="ai-card p-3 d-flex align-items-center gap-3">
+              <div class="objective-number">1</div>
+              <div class="fw-medium">To study the level of brand awareness among college students.</div>
+            </div>
+            <div class="ai-card p-3 d-flex align-items-center gap-3">
+              <div class="objective-number">2</div>
+              <div class="fw-medium">To identify the most recognized brands across selected product categories.</div>
+            </div>
+            <div class="ai-card p-3 d-flex align-items-center gap-3">
+              <div class="objective-number">3</div>
+              <div class="fw-medium">To understand the factors influencing brand preferences.</div>
+            </div>
+            <div class="ai-card p-3 d-flex align-items-center gap-3">
+              <div class="objective-number">4</div>
+              <div class="fw-medium">To examine the impact of social media and digital advertising.</div>
+            </div>
+            <div class="ai-card p-3 d-flex align-items-center gap-3">
+              <div class="objective-number">5</div>
+              <div class="fw-medium">To understand the relationship between brand awareness and purchasing decisions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Product Categories (Dynamic from PostgreSQL) -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="ai-sub-badge mb-2">STUDY DOMAINS</span>
+          <h2 class="mb-1">Selected Product Categories</h2>
+          <p class="text-muted-custom mb-0">Loaded dynamically from the research database across six high-engagement student categories.</p>
+        </div>
+        <a href="categories.html" class="btn btn-outline-ai">Explore All Brands <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+      <div id="home-categories-grid" class="row g-4">
+        <div class="col-12 text-center py-4">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="small text-muted-custom mt-2">Loading product categories from backend...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How the Survey Works -->
+  <section class="section-pad" style="background: var(--surface-subtle); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header text-center mx-auto">
+        <span class="ai-sub-badge mb-2">DATA COLLECTION PIPELINE</span>
+        <h2 class="mb-2">How the Survey &amp; Analytics Workflow Operates</h2>
+        <p class="text-muted-custom">From confidential student participation to transparent statistical analysis.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card text-center">
+            <div class="icon-box-blue mx-auto mb-3"><i class="fa-solid fa-user-check"></i></div>
+            <h5>1. Profile &amp; Consent</h5>
+            <p class="small mb-0">Students review the academic confidentiality notice and enter anonymized demographic details.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card text-center">
+            <div class="icon-box-blue mx-auto mb-3"><i class="fa-solid fa-list-check"></i></div>
+            <h5>2. Multi-Section Survey</h5>
+            <p class="small mb-0">7 structured sections measure recall, recognition, preference, social media influence, and buying habits.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card text-center">
+            <div class="icon-box-blue mx-auto mb-3"><i class="fa-solid fa-database"></i></div>
+            <h5>3. PostgreSQL Storage</h5>
+            <p class="small mb-0">Validated responses are saved relationally with unique submission IDs and duplicate-prevention tokens.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ai-card text-center">
+            <div class="icon-box-blue mx-auto mb-3"><i class="fa-solid fa-chart-pie"></i></div>
+            <h5>4. Automated Analytics</h5>
+            <p class="small mb-0">Rule-based statistical modules compute percentages, comparisons, CSV exports, and research reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="ai-card p-4 p-lg-5 text-center" style="background: linear-gradient(135deg, #102A43 0%, #1D4ED8 100%); color: #FFFFFF;">
+        <span class="ai-badge mb-3" style="background: rgba(255,255,255,0.14); color: #FFFFFF; border-color: rgba(255,255,255,0.28);">✦ STUDENT PARTICIPATION INVITED</span>
+        <h2 class="text-white mb-3">Contribute Your Perspective to Generation Z Brand Research</h2>
+        <p class="mx-auto mb-4" style="max-width: 680px; color: #DBEAFE;">
+          Are you a college student? Your response takes 5–7 minutes and directly supports accurate, data-driven academic research.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="survey.html" class="btn btn-light btn-lg fw-bold text-primary px-4">
+            <i class="fa-solid fa-pen-to-square me-2"></i>Start Survey Now
+          </a>
+          <a href="insights.html" class="btn btn-outline-light btn-lg px-4">
+            <i class="fa-solid fa-chart-column me-2"></i>View Research Insights
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-ai">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="assets/images/logo/brandpulse-ai-logo.svg" alt="Logo" width="38" height="38">
+            <div>
+              <h5 class="mb-0">BrandPulse AI Research Platform</h5>
+              <small style="color:#93C5FD;">AI-Inspired Research Analytics Interface</small>
+            </div>
+          </div>
+          <p class="small" style="color:#CBD5E1;">
+            "A Study on Brand Awareness of Selected Products Among College Students, with Special Reference to Generation Z."
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6>Research Pages</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="about.html">About the Research</a></li>
+            <li><a href="categories.html">Product Categories</a></li>
+            <li><a href="methodology.html">Research Methodology</a></li>
+            <li><a href="insights.html">Research Insights</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6>Participation &amp; Administration</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="survey.html">Participate in Online Survey</a></li>
+            <li><a href="contact.html">Contact Research Team</a></li>
+            <li><a href="login.html">Admin Analytics Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr style="border-color: rgba(255,255,255,0.12);" class="my-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center small" style="color:#94A3B8;">
+        <span>© 2026 Gen Z Brand Awareness Academic Research Project. All data used solely for academic study.</span>
+        <span>Built with Flask, PostgreSQL, Bootstrap 5 &amp; Chart.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const grid = document.getElementById("home-categories-grid");
+      try {
+        const res = await ApiClient.apiFetch("/api/categories?include_brands=true");
+        const cats = res.data || [];
+        if (!cats.length) {
+          grid.innerHTML = `<div class="col-12"><div class="alert alert-info">No product categories configured yet.</div></div>`;
+        } else {
+          grid.innerHTML = cats.map((c) => `
+            <div class="col-md-6 col-lg-4">
+              <div class="ai-card d-flex flex-column">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="${UIUtils.escapeHtml(c.image_path || 'assets/images/categories/smartphones.svg')}" alt="${UIUtils.escapeHtml(c.category_name)}" width="72" height="54" class="rounded-3 border">
+                  <div>
+                    <h5 class="mb-1">${UIUtils.escapeHtml(c.category_name)}</h5>
+                    <span class="ai-sub-badge">${c.brand_count} Brands Included</span>
+                  </div>
+                </div>
+                <p class="small flex-grow-1">${UIUtils.escapeHtml(c.description || '')}</p>
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                  ${(c.brands || []).map((b) => `<span class="brand-pill">${UIUtils.escapeHtml(b.brand_name)}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+          `).join("");
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="col-12"><div class="alert alert-warning">Unable to reach backend API to load categories (${UIUtils.escapeHtml(err.message)}).</div></div>`;
+      }
+
+      try {
+        const insights = await ApiClient.apiFetch("/api/analytics/public-insights");
+        const total = insights?.data?.kpis?.total_responses ?? 0;
+        const heroEl = document.getElementById("hero-live-responses");
+        if (heroEl) {
+          heroEl.textContent = `${total} Validated ${total === 1 ? 'Response' : 'Responses'}`;
+        }
+      } catch (_e) {
+        // leave default text
+      }
+    });
+  </script>
+</body>
+</html>
