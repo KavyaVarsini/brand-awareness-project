@@ -1,6 +1,7 @@
 import logging
 import os
 from flask import Flask, send_from_directory
+from werkzeug.exceptions import HTTPException
 
 from app.config import Config
 from app.extensions import cors, db, jwt, migrate, revoked_jtis
@@ -26,7 +27,13 @@ def create_app(config_class=Config) -> Flask:
     jwt.init_app(app)
     cors.init_app(
         app,
-        resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}},
+        resources={
+            r"/api/*": {
+                "origins": app.config["CORS_ORIGINS"],
+                "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+                "allow_headers": ["Content-Type", "Authorization"],
+            }
+        },
         supports_credentials=False,
     )
 
@@ -96,5 +103,13 @@ def create_app(config_class=Config) -> Flask:
     def internal_error(_err):
         db.session.rollback()
         return error_response("An internal server error occurred.", 500)
+
+    @app.errorhandler(Exception)
+    def handle_unexpected_error(err):
+        if isinstance(err, HTTPException):
+            return err
+        app.logger.exception("Unhandled server exception")
+        db.session.rollback()
+        return error_response("An unexpected server error occurred.", 500)
 
     return app

@@ -50,6 +50,9 @@
       </header>
 
       <main class="admin-content">
+        <div id="cmp-error" class="alert alert-danger d-none mb-3"></div>
+        <div id="cmp-loading" class="text-center py-4"><div class="spinner-border text-primary"></div><p class="small text-muted-custom mt-2 mb-0">Loading brand comparison...</p></div>
+        <div id="cmp-body" class="d-none">
         <div class="ai-card p-3 mb-3">
           <div class="row g-3 align-items-end">
             <div class="col-md-4">
@@ -76,6 +79,7 @@
         </div>
 
         <div id="cmp-all-categories" class="row g-3"></div>
+        </div>
       </main>
     </div>
   </div>
@@ -93,19 +97,14 @@
       const session = await AuthHelper.requireAdminSession();
       if (!session) return;
 
-      const res = await ApiClient.apiFetch("/api/analytics/brand-comparison", { auth: true });
-      const categories = res.data.categories || [];
-      const catSel = document.getElementById("cmp-cat-select");
-      const metricSel = document.getElementById("cmp-metric");
-
-      categories.forEach((c) => {
-        const opt = document.createElement("option");
-        opt.value = c.id;
-        opt.textContent = c.category_name;
-        catSel.appendChild(opt);
-      });
+      const errEl = document.getElementById("cmp-error");
+      const loadEl = document.getElementById("cmp-loading");
+      const bodyEl = document.getElementById("cmp-body");
+      let categories = [];
 
       function renderComparisonChart() {
+        const catSel = document.getElementById("cmp-cat-select");
+        const metricSel = document.getElementById("cmp-metric");
         const cat = categories.find((c) => String(c.id) === String(catSel.value)) || categories[0];
         if (!cat) return;
         const metricKey = metricSel.value;
@@ -120,35 +119,65 @@
         );
       }
 
-      catSel.addEventListener("change", renderComparisonChart);
-      metricSel.addEventListener("change", renderComparisonChart);
-      renderComparisonChart();
+      async function loadComparison() {
+        errEl.classList.add("d-none");
+        loadEl.classList.remove("d-none");
+        bodyEl.classList.add("d-none");
+        try {
+          const res = await ApiClient.apiFetch("/api/analytics/brand-comparison", { auth: true });
+          categories = res.data.categories || [];
+          const catSel = document.getElementById("cmp-cat-select");
+          const metricSel = document.getElementById("cmp-metric");
+          catSel.innerHTML = "";
 
-      document.getElementById("cmp-all-categories").innerHTML = categories.map((cat) => `
-        <div class="col-lg-6">
-          <div class="ai-card p-3">
-            <h5 class="mb-3">${UIUtils.escapeHtml(cat.category_name)}</h5>
-            <div class="table-responsive">
-              <table class="table table-sm align-middle table-ai mb-0">
-                <thead>
-                  <tr><th>Brand</th><th>Recall</th><th>Recog.</th><th>Pref.</th><th>Usage</th></tr>
-                </thead>
-                <tbody>
-                  ${cat.brands.map((b) => `
-                    <tr>
-                      <td class="fw-semibold">${UIUtils.escapeHtml(b.brand_name)}</td>
-                      <td>${b.recall_percentage}%</td>
-                      <td>${b.recognition_percentage}%</td>
-                      <td class="text-primary fw-semibold">${b.preference_percentage}%</td>
-                      <td>${b.usage_percentage}%</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
+          categories.forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c.id;
+            opt.textContent = c.category_name;
+            catSel.appendChild(opt);
+          });
+
+          catSel.onchange = renderComparisonChart;
+          metricSel.onchange = renderComparisonChart;
+
+          loadEl.classList.add("d-none");
+          bodyEl.classList.remove("d-none");
+          renderComparisonChart();
+
+          document.getElementById("cmp-all-categories").innerHTML = categories.map((cat) => `
+            <div class="col-lg-6">
+              <div class="ai-card p-3">
+                <h5 class="mb-3">${UIUtils.escapeHtml(cat.category_name)}</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle table-ai mb-0">
+                    <thead>
+                      <tr><th>Brand</th><th>Recall</th><th>Recog.</th><th>Pref.</th><th>Usage</th></tr>
+                    </thead>
+                    <tbody>
+                      ${cat.brands.map((b) => `
+                        <tr>
+                          <td class="fw-semibold">${UIUtils.escapeHtml(b.brand_name)}</td>
+                          <td>${b.recall_percentage}%</td>
+                          <td>${b.recognition_percentage}%</td>
+                          <td class="text-primary fw-semibold">${b.preference_percentage}%</td>
+                          <td>${b.usage_percentage}%</td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      `).join("");
+          `).join("");
+        } catch (err) {
+          loadEl.classList.add("d-none");
+          errEl.innerHTML = `Error loading brand comparison (${UIUtils.escapeHtml(err.message)}). <button type="button" class="btn btn-sm btn-outline-danger ms-2" id="cmp-retry-btn">Retry</button>`;
+          errEl.classList.remove("d-none");
+          document.getElementById("cmp-retry-btn")?.addEventListener("click", loadComparison);
+        }
+      }
+
+      await loadComparison();
     });
   </script>
 </body>

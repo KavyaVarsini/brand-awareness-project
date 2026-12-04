@@ -41,9 +41,10 @@
   async function apiFetch(endpoint, options = {}) {
     const url = `${getApiBase()}${endpoint}`;
     const headers = Object.assign({}, options.headers || {});
+    const method = (options.method || "GET").toUpperCase();
 
     const isFormData = options.body instanceof FormData;
-    if (!isFormData && !headers["Content-Type"]) {
+    if (options.body !== undefined && options.body !== null && !isFormData && !headers["Content-Type"]) {
       headers["Content-Type"] = "application/json";
     }
 
@@ -54,20 +55,28 @@
       }
     }
 
-    const method = (options.method || "GET").toUpperCase();
+    const attempt = options._attempt || 0;
+    const maxGetRetries = 3;
     let response;
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 35000) : null;
+
     try {
       response = await fetch(url, {
         ...options,
         headers,
+        signal: controller ? controller.signal : options.signal,
       });
     } catch (networkErr) {
-      if (method === "GET" && !options._retried) {
-        await new Promise((r) => setTimeout(r, 1500));
-        return apiFetch(endpoint, { ...options, _retried: true });
+      if (timeoutId) clearTimeout(timeoutId);
+      if (method === "GET" && attempt < maxGetRetries) {
+        const delayMs = 2000 * (attempt + 1);
+        await new Promise((r) => setTimeout(r, delayMs));
+        return apiFetch(endpoint, { ...options, _attempt: attempt + 1 });
       }
       throw networkErr;
     }
+    if (timeoutId) clearTimeout(timeoutId);
 
     if (response.status === 401 && options.auth && !options.skipAuthRedirect) {
       clearAuthToken();

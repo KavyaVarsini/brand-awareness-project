@@ -91,44 +91,50 @@
         `;
       }
 
-      try {
-        const res = await ApiClient.apiFetch("/api/analytics/findings", { auth: true });
-        const d = res.data;
+      async function loadFindings() {
+        container.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary"></div><p class="small text-muted-custom mt-2 mb-0">Generating automated findings...</p></div>`;
+        try {
+          const res = await ApiClient.apiFetch("/api/analytics/findings", { auth: true });
+          const d = res.data;
 
-        if (d.insufficient_data) {
+          if (d.insufficient_data) {
+            container.innerHTML = `
+              <div class="ai-card text-center py-5">
+                <div class="icon-box-blue mx-auto mb-3"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h4>${UIUtils.escapeHtml(d.message)}</h4>
+                <p class="text-muted-custom mb-3">
+                  Current recorded responses: <strong>${d.sample_size}</strong> • Minimum sample required: <strong>${d.minimum_required}</strong>
+                </p>
+                <a href="../survey.html" class="btn btn-primary-ai">Open Survey Questionnaire</a>
+              </div>
+            `;
+            return;
+          }
+
+          const f = d.findings;
           container.innerHTML = `
-            <div class="ai-card text-center py-5">
-              <div class="icon-box-blue mx-auto mb-3"><i class="fa-solid fa-triangle-exclamation"></i></div>
-              <h4>${UIUtils.escapeHtml(d.message)}</h4>
-              <p class="text-muted-custom mb-3">
-                Current recorded responses: <strong>${d.sample_size}</strong> • Minimum sample required: <strong>${d.minimum_required}</strong>
-              </p>
-              <a href="../survey.html" class="btn btn-primary-ai">Open Survey Questionnaire</a>
+            <div class="alert alert-primary d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <strong>Rule-Based Analytical Summary</strong> • Based on <strong>${d.sample_size}</strong> validated student responses in PostgreSQL.
+              </div>
+              <a href="reports.html" class="btn btn-primary-ai btn-sm">Generate Full Report</a>
+            </div>
+            ${renderGroup("Key Research Findings", "fa-solid fa-star", f.key_findings)}
+            ${renderGroup("Category-Wise Observations", "fa-solid fa-layer-group", f.category_observations)}
+            ${renderGroup("Social Media Influence Observations", "fa-solid fa-share-nodes", f.social_media_influence)}
+            ${renderGroup("Consumer Behaviour Observations", "fa-solid fa-cart-shopping", f.consumer_behaviour)}
+            ${renderGroup("Brand Comparison Summaries", "fa-solid fa-code-compare", f.brand_comparison_summaries)}
+            <div class="small text-muted-custom mt-2">
+              <i class="fa-solid fa-circle-info me-1"></i>${UIUtils.escapeHtml(d.disclaimer || "")}
             </div>
           `;
-          return;
+        } catch (err) {
+          container.innerHTML = `<div class="alert alert-danger d-flex flex-wrap justify-content-between align-items-center gap-2"><span>${UIUtils.escapeHtml(err.message)}</span><button type="button" class="btn btn-sm btn-outline-danger" id="findings-retry-btn">Retry</button></div>`;
+          document.getElementById("findings-retry-btn")?.addEventListener("click", loadFindings);
         }
-
-        const f = d.findings;
-        container.innerHTML = `
-          <div class="alert alert-primary d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-            <div>
-              <strong>Rule-Based Analytical Summary</strong> • Based on <strong>${d.sample_size}</strong> validated student responses in PostgreSQL.
-            </div>
-            <a href="reports.html" class="btn btn-primary-ai btn-sm">Generate Full Report</a>
-          </div>
-          ${renderGroup("Key Research Findings", "fa-solid fa-star", f.key_findings)}
-          ${renderGroup("Category-Wise Observations", "fa-solid fa-layer-group", f.category_observations)}
-          ${renderGroup("Social Media Influence Observations", "fa-solid fa-share-nodes", f.social_media_influence)}
-          ${renderGroup("Consumer Behaviour Observations", "fa-solid fa-cart-shopping", f.consumer_behaviour)}
-          ${renderGroup("Brand Comparison Summaries", "fa-solid fa-code-compare", f.brand_comparison_summaries)}
-          <div class="small text-muted-custom mt-2">
-            <i class="fa-solid fa-circle-info me-1"></i>${UIUtils.escapeHtml(d.disclaimer || "")}
-          </div>
-        `;
-      } catch (err) {
-        container.innerHTML = `<div class="alert alert-danger">${UIUtils.escapeHtml(err.message)}</div>`;
       }
+
+      await loadFindings();
     });
   </script>
 </body>

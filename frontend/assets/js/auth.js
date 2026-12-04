@@ -66,10 +66,20 @@
         nameEl.textContent = res.data.name || res.data.email;
       }
       return res.data;
-    } catch (_err) {
-      ApiClient.clearAuthToken();
-      window.location.href = "../login.html";
-      return null;
+    } catch (err) {
+      if (err && (err.status === 401 || err.status === 403)) {
+        ApiClient.clearAuthToken();
+        window.location.href = "../login.html";
+        return null;
+      }
+      // On transient network error, preserve session and return cached profile if available
+      try {
+        const cached = JSON.parse(sessionStorage.getItem("admin_profile") || "null");
+        if (cached) return cached;
+      } catch (_e) {
+        // ignore
+      }
+      return { role: "admin" };
     }
   }
 

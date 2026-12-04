@@ -181,8 +181,9 @@
       );
     } catch (err) {
       loadingEl.classList.add("d-none");
-      errEl.textContent = `Error loading analytics: ${err.message}`;
+      errEl.innerHTML = `Error loading analytics: ${UIUtils.escapeHtml(err.message)} <button type="button" class="btn btn-sm btn-outline-danger ms-2" id="dash-retry-btn">Retry</button>`;
       errEl.classList.remove("d-none");
+      document.getElementById("dash-retry-btn")?.addEventListener("click", loadDashboardAnalytics);
     }
   }
 
